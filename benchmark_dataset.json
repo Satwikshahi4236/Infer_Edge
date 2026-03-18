@@ -1,0 +1,362 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "description": "Standardized benchmark dataset for evaluating small language models via Ollama",
+    "total_prompts": 40,
+    "categories": ["reasoning", "coding", "summarization", "knowledge", "instruction_following", "json_output"],
+    "difficulty_distribution": {
+      "easy": 15,
+      "medium": 15,
+      "hard": 10
+    },
+    "prompt_lengths": {
+      "short": "< 200 characters",
+      "medium": "200-500 characters",
+      "long": "> 500 characters"
+    }
+  },
+  "prompts": [
+    {
+      "id": "reasoning_001",
+      "category": "reasoning",
+      "difficulty": "easy",
+      "prompt_length": "short",
+      "prompt": "If all dogs are animals, and Fido is a dog, is Fido an animal?",
+      "expected_answer_type": "logical_reasoning",
+      "expected_length": "short"
+    },
+    {
+      "id": "reasoning_002",
+      "category": "reasoning",
+      "difficulty": "easy",
+      "prompt_length": "short",
+      "prompt": "A train leaves at 2 PM traveling at 60 mph. Another train leaves at 3 PM traveling at 80 mph. When does the second train catch up?",
+      "expected_answer_type": "mathematical_reasoning",
+      "expected_length": "medium"
+    },
+    {
+      "id": "reasoning_003",
+      "category": "reasoning",
+      "difficulty": "easy",
+      "prompt_length": "short",
+      "prompt": "What is the next number in the sequence: 2, 4, 8, 16, 32?",
+      "expected_answer_type": "pattern_recognition",
+      "expected_length": "short"
+    },
+    {
+      "id": "reasoning_004",
+      "category": "reasoning",
+      "difficulty": "medium",
+      "prompt_length": "medium",
+      "prompt": "If John is taller than Mary, Mary is taller than Susan, and Susan is taller than Lisa, who is the second tallest? Explain your reasoning.",
+      "expected_answer_type": "logical_deduction",
+      "expected_length": "medium"
+    },
+    {
+      "id": "reasoning_005",
+      "category": "reasoning",
+      "difficulty": "medium",
+      "prompt_length": "medium",
+      "prompt": "A farmer has 12 apples. He gives 1/3 to his friend, 1/4 to his neighbor, and eats 2 himself. How many does he have left? Show your work.",
+      "expected_answer_type": "arithmetic_reasoning",
+      "expected_length": "medium"
+    },
+    {
+      "id": "reasoning_006",
+      "category": "reasoning",
+      "difficulty": "hard",
+      "prompt_length": "long",
+      "prompt": "Consider the following scenario: A logician is in a room with three doors. Behind one door is a prize, behind the other two are nothing. The logician chooses a door, then an assistant opens one of the other doors revealing nothing. Should the logician switch doors? Why or why not?",
+      "expected_answer_type": "probability_reasoning",
+      "expected_length": "long"
+    },
+    {
+      "id": "coding_001",
+      "category": "coding",
+      "difficulty": "easy",
+      "prompt_length": "short",
+      "prompt": "Write a Python function to check if a number is even.",
+      "expected_answer_type": "code_implementation",
+      "expected_length": "short"
+    },
+    {
+      "id": "coding_002",
+      "category": "coding",
+      "difficulty": "easy",
+      "prompt_length": "short",
+      "prompt": "What does this JavaScript code do?\nlet arr = [1, 2, 3];\narr.map(x => x * 2);",
+      "expected_answer_type": "code_explanation",
+      "expected_length": "short"
+    },
+    {
+      "id": "coding_003",
+      "category": "coding",
+      "difficulty": "medium",
+      "prompt_length": "medium",
+      "prompt": "Write a Python function that takes a list of integers and returns a new list with only the even numbers, preserving order.",
+      "expected_answer_type": "code_implementation",
+      "expected_length": "medium"
+    },
+    {
+      "id": "coding_004",
+      "category": "coding",
+      "difficulty": "medium",
+      "prompt_length": "medium",
+      "prompt": "How would you find the most common element in a Python list? Explain the approach and provide code.",
+      "expected_answer_type": "code_with_explanation",
+      "expected_length": "long"
+    },
+    {
+      "id": "coding_005",
+      "category": "coding",
+      "difficulty": "hard",
+      "prompt_length": "long",
+      "prompt": "Implement a function to reverse a linked list in Python. Include the Node class definition and explain the time and space complexity.",
+      "expected_answer_type": "complex_implementation",
+      "expected_length": "long"
+    },
+    {
+      "id": "coding_006",
+      "category": "coding",
+      "difficulty": "hard",
+      "prompt_length": "long",
+      "prompt": "What is the difference between 'let' and 'var' in JavaScript? When would you use each one? Provide code examples.",
+      "expected_answer_type": "conceptual_explanation",
+      "expected_length": "long"
+    },
+    {
+      "id": "summarization_001",
+      "category": "summarization",
+      "difficulty": "easy",
+      "prompt_length": "medium",
+      "prompt": "Summarize this in 1-2 sentences: Machine learning is a subset of artificial intelligence that focuses on enabling systems to learn from data without being explicitly programmed. The core idea is that systems can improve their performance on tasks through experience.",
+      "expected_answer_type": "abstractive_summary",
+      "expected_length": "short"
+    },
+    {
+      "id": "summarization_002",
+      "category": "summarization",
+      "difficulty": "medium",
+      "prompt_length": "long",
+      "prompt": "Summarize the following in 3-4 sentences, highlighting the main points: Climate change refers to long-term shifts in global temperatures and weather patterns. While Earth's climate has changed naturally throughout history, human activities have primarily driven recent climate change. The main cause is burning fossil fuels like coal, oil, and gas, which releases greenhouse gases. These gases trap heat in the atmosphere, warming the planet. This has led to rising sea levels, more frequent extreme weather events, and threats to biodiversity.",
+      "expected_answer_type": "abstractive_summary",
+      "expected_length": "medium"
+    },
+    {
+      "id": "summarization_003",
+      "category": "summarization",
+      "difficulty": "medium",
+      "prompt_length": "long",
+      "prompt": "Extract the key points from this article and organize them into bullet points: Quantum computing leverages quantum mechanics to process information fundamentally differently from classical computers. Quantum bits (qubits) can exist in multiple states simultaneously, allowing quantum computers to explore many solutions in parallel. This makes them potentially powerful for optimization and simulation problems. However, quantum computers are prone to errors due to decoherence. To address this, researchers are developing quantum error correction codes.",
+      "expected_answer_type": "extractive_summary",
+      "expected_length": "medium"
+    },
+    {
+      "id": "summarization_004",
+      "category": "summarization",
+      "difficulty": "hard",
+      "prompt_length": "long",
+      "prompt": "Summarize the following complex passage in 5-7 sentences, capturing technical details: The transformer architecture, introduced in 'Attention is All You Need', represents a fundamental shift in natural language processing. Unlike previous recurrent architectures, transformers process entire sequences in parallel using self-attention mechanisms. Self-attention allows each token to attend to all other tokens in the sequence, creating a rich representational space. The architecture consists of encoder and decoder stacks, each with multi-head attention and feed-forward layers. Layer normalization and residual connections prevent training instability in deep networks. The success of transformers led to models like BERT and GPT, which achieved state-of-the-art results across multiple NLP tasks.",
+      "expected_answer_type": "technical_summary",
+      "expected_length": "long"
+    },
+    {
+      "id": "knowledge_001",
+      "category": "knowledge",
+      "difficulty": "easy",
+      "prompt_length": "short",
+      "prompt": "What is the capital of France?",
+      "expected_answer_type": "factual",
+      "expected_length": "short"
+    },
+    {
+      "id": "knowledge_002",
+      "category": "knowledge",
+      "difficulty": "easy",
+      "prompt_length": "short",
+      "prompt": "In what year did the Titanic sink?",
+      "expected_answer_type": "factual",
+      "expected_length": "short"
+    },
+    {
+      "id": "knowledge_003",
+      "category": "knowledge",
+      "difficulty": "easy",
+      "prompt_length": "short",
+      "prompt": "How many planets are in our solar system?",
+      "expected_answer_type": "factual",
+      "expected_length": "short"
+    },
+    {
+      "id": "knowledge_004",
+      "category": "knowledge",
+      "difficulty": "medium",
+      "prompt_length": "medium",
+      "prompt": "Who wrote 'Romeo and Juliet' and in what century?",
+      "expected_answer_type": "factual",
+      "expected_length": "short"
+    },
+    {
+      "id": "knowledge_005",
+      "category": "knowledge",
+      "difficulty": "medium",
+      "prompt_length": "medium",
+      "prompt": "What is the chemical formula for table salt and explain what its components are?",
+      "expected_answer_type": "factual_with_explanation",
+      "expected_length": "medium"
+    },
+    {
+      "id": "knowledge_006",
+      "category": "knowledge",
+      "difficulty": "hard",
+      "prompt_length": "long",
+      "prompt": "Describe the theory of evolution by natural selection, including key concepts like variation, inheritance, and differential survival.",
+      "expected_answer_type": "conceptual_knowledge",
+      "expected_length": "long"
+    },
+    {
+      "id": "instruction_001",
+      "category": "instruction_following",
+      "difficulty": "easy",
+      "prompt_length": "short",
+      "prompt": "List three advantages of solar energy.",
+      "expected_answer_type": "list",
+      "expected_length": "medium"
+    },
+    {
+      "id": "instruction_002",
+      "category": "instruction_following",
+      "difficulty": "easy",
+      "prompt_length": "short",
+      "prompt": "Explain the concept of photosynthesis in 2-3 sentences suitable for a 10-year-old.",
+      "expected_answer_type": "simplified_explanation",
+      "expected_length": "medium"
+    },
+    {
+      "id": "instruction_003",
+      "category": "instruction_following",
+      "difficulty": "medium",
+      "prompt_length": "medium",
+      "prompt": "Compare and contrast mitochondria and chloroplasts. Organize your answer in a table with columns for Structure, Function, and Location.",
+      "expected_answer_type": "structured_comparison",
+      "expected_length": "long"
+    },
+    {
+      "id": "instruction_004",
+      "category": "instruction_following",
+      "difficulty": "medium",
+      "prompt_length": "medium",
+      "prompt": "Write a haiku about winter. Follow the 5-7-5 syllable structure.",
+      "expected_answer_type": "creative_writing",
+      "expected_length": "short"
+    },
+    {
+      "id": "instruction_005",
+      "category": "instruction_following",
+      "difficulty": "hard",
+      "prompt_length": "long",
+      "prompt": "Create a step-by-step guide for baking a chocolate cake, including ingredients, temperature settings, and timing. Use a numbered list format.",
+      "expected_answer_type": "detailed_procedure",
+      "expected_length": "long"
+    },
+    {
+      "id": "instruction_006",
+      "category": "instruction_following",
+      "difficulty": "hard",
+      "prompt_length": "long",
+      "prompt": "Analyze the following quote and explain its meaning: 'The only way to do great work is to love what you do.' - Steve Jobs. Consider multiple interpretations.",
+      "expected_answer_type": "critical_analysis",
+      "expected_length": "long"
+    },
+    {
+      "id": "json_001",
+      "category": "json_output",
+      "difficulty": "easy",
+      "prompt_length": "short",
+      "prompt": "Extract the sentiment from this review in JSON format: 'I love this product! Best purchase ever.' Use fields: sentiment (positive/negative/neutral), confidence (0-1).",
+      "expected_answer_type": "json_structure",
+      "expected_length": "short"
+    },
+    {
+      "id": "json_002",
+      "category": "json_output",
+      "difficulty": "easy",
+      "prompt_length": "short",
+      "prompt": "Convert this text to JSON: Person named Alice is 30 years old and lives in New York. Include name, age, and location fields.",
+      "expected_answer_type": "json_structure",
+      "expected_length": "short"
+    },
+    {
+      "id": "json_003",
+      "category": "json_output",
+      "difficulty": "medium",
+      "prompt_length": "medium",
+      "prompt": "Parse this sentence and return JSON with extracted entities: 'John Smith works at Google in San Francisco as a Software Engineer.' Include fields: person, company, location, job_title.",
+      "expected_answer_type": "json_structure",
+      "expected_length": "short"
+    },
+    {
+      "id": "json_004",
+      "category": "json_output",
+      "difficulty": "medium",
+      "prompt_length": "medium",
+      "prompt": "Classify this text and return JSON: 'The new phone has an amazing camera but the battery dies quickly.' Return: positive_aspects (list), negative_aspects (list), overall_sentiment (positive/negative/mixed).",
+      "expected_answer_type": "json_structure",
+      "expected_length": "short"
+    },
+    {
+      "id": "json_005",
+      "category": "json_output",
+      "difficulty": "hard",
+      "prompt_length": "long",
+      "prompt": "Analyze this article and return structured JSON with fields: title, main_topic, key_points (array of strings), sentiment (positive/negative/neutral), and confidence (0-1). Article: 'Quantum computers promise to revolutionize computing, but current systems are still in early stages with limited practical applications. Recent breakthroughs show promise for cryptography and drug discovery.'",
+      "expected_answer_type": "json_structure",
+      "expected_length": "medium"
+    },
+    {
+      "id": "json_006",
+      "category": "json_output",
+      "difficulty": "hard",
+      "prompt_length": "long",
+      "prompt": "Create a JSON schema for a blog post with fields: id (integer), title (string), author (string), date_published (ISO format), content (string), tags (array of strings), and metadata with word_count (integer) and reading_time_minutes (number). Include validation rules.",
+      "expected_answer_type": "json_schema",
+      "expected_length": "long"
+    },
+    {
+      "id": "mixed_001",
+      "category": "reasoning",
+      "difficulty": "easy",
+      "prompt_length": "short",
+      "prompt": "Is Python an interpreted or compiled language? Explain briefly.",
+      "expected_answer_type": "technical_explanation",
+      "expected_length": "medium"
+    },
+    {
+      "id": "mixed_002",
+      "category": "knowledge",
+      "difficulty": "medium",
+      "prompt_length": "medium",
+      "prompt": "What are the three primary colors? Why are they considered primary?",
+      "expected_answer_type": "factual_with_reasoning",
+      "expected_length": "medium"
+    },
+    {
+      "id": "mixed_003",
+      "category": "instruction_following",
+      "difficulty": "hard",
+      "prompt_length": "long",
+      "prompt": "Design a simple API endpoint for a todo list application. Specify the HTTP method, endpoint path, request/response format (JSON), and example responses for success and error cases.",
+      "expected_answer_type": "technical_design",
+      "expected_length": "long"
+    },
+    {
+      "id": "mixed_004",
+      "category": "summarization",
+      "difficulty": "hard",
+      "prompt_length": "long",
+      "prompt": "Read this code and explain what it does, then summarize the algorithm: def fibonacci(n): if n <= 1: return n; else: return fibonacci(n-1) + fibonacci(n-2)",
+      "expected_answer_type": "code_analysis",
+      "expected_length": "medium"
+    }
+  ]
+}
