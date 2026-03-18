@@ -1,407 +1,358 @@
-# Ollama Local AI Assistant — Production Benchmark System
+# Infer Edge - AI Assistant with Integrated Benchmark Dashboard
 
-A comprehensive benchmarking and evaluation framework for evaluating small language models (3B-7B) running locally via Ollama with deterministic JSON output, structured validation, and detailed performance analysis.
+A modern **Streamlit-powered web application** that combines a conversational AI assistant with real-time benchmark analytics. Features intelligent model selection (with Llama 3.2 as the primary model), accurate performance statistics, and interactive comparative analysis of multiple language models running locally via Ollama.
 
-## System Overview
+## 🎯 Key Features
+
+### AI Assistant Tab
+- **Intelligent Model Selection**: Dropdown menu to switch between available models
+  - Default: Llama 3.2 (3B) - optimized for edge inference
+  - Alternative models: Gemma 3 (4B), Gemma 2 (9B)
+- **Temperature Control**: Slider (0.0-1.0) to adjust response creativity
+  - 0.0: Deterministic, fact-based responses
+  - 0.7: Balanced creativity and consistency
+- **Real-time Inference**: Stream responses directly from Ollama
+- **Interactive Chat Interface**: Clean, responsive conversation experience
+
+### Dashboard & Analytics Tab
+- **Llama Model Highlights**: Key performance metrics displayed prominently
+  - Throughput: Tokens per second (with ±std deviation)
+  - Latency: Response time in seconds
+  - Memory Usage: Peak memory consumption
+- **Comparative Analysis**:
+  - Head-to-head performance table
+  - Performance advantage calculations
+  - Ranking of models by different metrics (throughput, latency, efficiency)
+- **Data Visualizations**:
+  - **Throughput Comparison**: Bar chart showing tokens/sec by model
+  - **Latency Analysis**: Response time comparison
+  - **Memory Profile**: RAM usage across models
+  - **Temperature Impact**: How temperature affects performance and latency
+- **Accurate Statistics**: Verified calculations from real benchmark data
+  - Mean, standard deviation, min/max for all metrics
+  - Multi-run aggregation with 30 benchmark samples
+  - Color-coded visualization (Red=Llama, Teal=Others)
+
+## 📊 Performance Metrics
+
+### Llama 3.2 (3B) - Benchmark Results
+| Metric | Value | Rank |
+|--------|-------|------|
+| **Throughput** | 38.59 ± 14.43 t/s | 🥇 #1 |
+| **Latency** | 4.61 ± 2.86 sec | 🥇 #1 |
+| **Memory** | 127.4 ± 0.2 MB | - |
+
+> **Why Llama?** Best balance of speed, accuracy, and resource efficiency for edge deployment. Optimal for real-time applications.
+
+## 📁 Project Structure
 
 ```
-ollama-benchmark/
-├── src/
-│   ├── __init__.py
-│   ├── config.py                 # Configuration management
-│   ├── models/                   # Model management layer
-│   │   ├── __init__.py
-│   │   ├── base.py              # Abstract model interface
-│   │   ├── ollama_client.py      # Ollama API wrapper
-│   │   └── model_manager.py      # Model lifecycle management
-│   ├── schemas/                  # JSON schema & Pydantic models
-│   │   ├── __init__.py
-│   │   ├── output_schemas.py    # Pydantic models for structured outputs
-│   │   └── validation.py         # JSON schema validation
-│   ├── inference/                # Core inference pipeline
-│   │   ├── __init__.py
-│   │   ├── prompt_builder.py    # Prompt construction & templates
-│   │   ├── executor.py          # Inference execution
-│   │   └── retry_handler.py     # Retry logic & fallbacks
-│   ├── benchmarking/             # Performance measurement
-│   │   ├── __init__.py
-│   │   ├── metrics.py           # Metric collection
-│   │   ├── profiler.py          # Resource profiling
-│   │   └── timer.py             # Precise timing utilities
-│   ├── experiments/              # Experiment orchestration
-│   │   ├── __init__.py
-│   │   ├── experiment.py        # Experiment base class
-│   │   ├── runner.py            # Experiment runner
-│   │   └── protocols.py         # Benchmark protocols
-│   ├── logging_/                 # Structured logging
-│   │   ├── __init__.py
-│   │   ├── experiment_logger.py # Experiment tracking
-│   │   ├── serialization.py     # Output serialization
-│   │   └── reporters.py         # Result reporting
-│   ├── analysis/                 # Post-run analysis
-│   │   ├── __init__.py
-│   │   ├── aggregator.py        # Result aggregation
-│   │   ├── statistics.py        # Statistical analysis
-│   │   └── visualizer.py        # Plotting & charts
-│   └── utils/                    # Utilities
-│       ├── __init__.py
-│       ├── environment.py       # Environment setup
-│       ├── hardware.py          # Hardware detection
-│       └── decorators.py        # Timing & profiling decorators
-├── experiments/
-│   ├── benchmark_suite.py        # Main benchmark runner
-│   ├── temperature_experiment.py # Temp 0 vs 0.7 analysis
-│   ├── memory_profile.py         # Memory usage profiling
-│   └── output_quality.py         # Output quality evaluation
-├── notebooks/
-│   ├── analysis.ipynb           # Jupyter analysis notebook
-│   └── visualization.ipynb      # Result visualization
-├── tests/
-│   ├── __init__.py
-│   ├── test_models.py
-│   ├── test_schemas.py
-│   ├── test_inference.py
-│   └── test_benchmarking.py
-├── data/
-│   ├── prompts/                 # Input prompts
-│   │   ├── classification.txt
-│   │   ├── summarization.txt
-│   │   └── reasoning.txt
-│   ├── outputs/                 # Experiment outputs
-│   │   ├── metrics/
-│   │   ├── logs/
-│   │   └── results/
-│   └── schemas/                 # JSON schemas
-│       ├── classification_schema.json
-│       ├── summarization_schema.json
-│       └── reasoning_schema.json
-├── config/
-│   ├── default.yaml             # Default configuration
-│   ├── models.yaml              # Model specifications
-│   └── experiments.yaml         # Experiment definitions
-├── requirements.txt
-├── setup.py
-└── docker/
-    ├── Dockerfile              # Container for reproducibility
-    └── docker-compose.yml      # Ollama + app stack
+Project/
+├── ollama_bench/                          # Main package
+│   ├── scripts/
+│   │   ├── assistant_with_dashboard.py   # Main Streamlit app (600 lines)
+│   │   ├── run_experiments.py            # Benchmark runner
+│   │   └── dashboard.py                  # Dashboard utilities
+│   ├── benchmarking/
+│   │   ├── runner.py                    # Experiment orchestration
+│   │   ├── metrics.py                   # Metric collection
+│   │   ├── prompt_loader.py             # Prompt management
+│   │   └── accurate_stats.py            # Statistics calculator (450 lines)
+│   ├── assistant/
+│   │   ├── pipeline.py                  # Request/response pipeline
+│   │   ├── schema.py                    # Pydantic models
+│   │   ├── validator.py                 # Response validation
+│   │   └── retry_logic.py               # Resilience patterns
+│   ├── models/
+│   │   └── model_manager.py             # Model lifecycle
+│   ├── results/
+│   │   └── logger.py                    # Result logging
+│   ├── comparison/
+│   │   └── compare_models.py            # Model comparisons
+│   ├── config/                          # Configuration
+│   ├── requirements.txt                 # Python dependencies
+│   └── pyproject.toml                   # Project metadata
+├── results/                             # Output directory
+│   ├── dashboard.html                   # Interactive dashboard (static)
+│   ├── master_benchmark_results.csv     # Aggregated results
+│   ├── exp_Standard_Temp_*.csv          # Temperature experiments
+│   └── plots/                           # Generated visualizations
+├── benchmark_dataset.json               # 30 benchmark samples
+├── prompts.json                         # Prompt templates
+├── run_full_experiment.py               # Full experiment runner
+├── test_run.py                          # Quick test script
+├── example_integrated_stats.py          # Statistics demo
+├── list_models.py                       # Model discovery utility
+├── run_assistant_dashboard.bat          # Windows launcher
+├── run_assistant_dashboard.ps1          # PowerShell launcher
+├── START_HERE.md                        # 2-minute orientation
+├── QUICK_START.md                       # Setup guide
+├── ASSISTANT_DASHBOARD_GUIDE.md         # Complete feature manual
+├── UI_REFERENCE_GUIDE.md                # Visual reference
+├── DOCUMENTATION_INDEX.md               # Doc navigation
+└── README.md                            # This file
 ```
 
-## Key Features
-
-### 1. **Model Management**
-- Automatic model download & caching
-- Memory-efficient model switching
-- GPU/CPU allocation per model
-- Model version tracking
-
-### 2. **Deterministic Output**
-- JSON schema enforcement with Pydantic
-- Validation before processing
-- Automatic retry with exponential backoff
-- Fallback strategies for failed outputs
-
-### 3. **Comprehensive Benchmarking**
-- Tokens per second (tokens/sec)
-- Time to first token (TTFT)
-- Total latency
-- Memory usage (peak, average)
-- GPU utilization
-- Temperature stability
-
-### 4. **Temperature Analysis**
-- Temperature 0 (deterministic): Best for classification, reasoning
-- Temperature 0.7 (stochastic): Measure output diversity
-- Entropy calculation
-- Variance analysis
-
-### 5. **Experiment Tracking**
-- Structured logging with metadata
-- Experiment replication via seeds
-- Results aggregation
-- Statistical significance testing
-
-### 6. **Analysis Pipeline**
-- Comparative performance metrics
-- Output quality evaluation
-- Resource efficiency analysis
-- Cost-per-inference calculation
-
-## Getting Started
+## 🚀 Quick Start
 
 ### Prerequisites
-- Python 3.10+
-- Ollama installed locally (`https://ollama.ai`)
-- 16GB+ RAM (for 7B models)
-- Optional: GPU with CUDA support
+- **Python**: 3.8 or higher
+- **Ollama**: Installed and running locally
+- **Models**: At least one model pulled into Ollama (e.g., `ollama pull llama2`)
 
 ### Installation
 
+1. **Clone the repository**:
 ```bash
-# Clone repository
-git clone <repo-url>
-cd ollama-benchmark
+git clone https://github.com/Satwikshahi4236/Infer_Edge.git
+cd Project
+```
 
-# Create virtual environment
+2. **Create virtual environment**:
+```bash
+# Windows
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+venv\Scripts\activate
 
-# Install dependencies
-pip install -r requirements.txt
-
-# Pull models into Ollama
-ollama pull llama2:3b
-ollama pull phi:mini
-ollama pull mistral:7b
-
-# Start Ollama in background
-ollama serve &
+# macOS/Linux
+python -m venv venv
+source venv/bin/activate
 ```
 
-### Quick Start
-
-```python
-from src.experiments.benchmark_suite import run_full_benchmark
-
-# Run complete benchmark suite
-results = run_full_benchmark(
-    models=['llama3.2:3b', 'phi:mini', 'mistral:7b'],
-    task='classification',
-    num_runs=5,
-    temperatures=[0, 0.7]
-)
-
-# Results saved to data/outputs/
-print(results.summary_stats())
-```
-
-## Architecture Decisions
-
-### Layer 1: Models
-- **Ollama API**: Provides unified interface to all models
-- **Direct HTTP**: Low latency, simple integration
-- No model code in application layer
-
-### Layer 2: Inference
-- **Executor pattern**: Separates prompt building from execution
-- **Retry handler**: Graceful failure recovery
-- **Validation first**: Check output schema before metrics collection
-
-### Layer 3: Metrics
-- **Streaming tokens**: Accurate token counting
-- **Precise timing**: Separate TTFT from completion latency
-- **Resource profiling**: Process-level memory tracking
-
-### Layer 4: Experiments
-- **Protocol-based**: Run same test across all models
-- **Reproducibility**: Seed + hyperparameter logging
-- **Aggregation**: Multi-run averaging for stability
-
-### Layer 5: Logging
-- **Structured output**: JSON for machine parsing
-- **Hierarchical**: Experiment > run > inference
-- **Async writes**: Non-blocking I/O
-
-## Configuration
-
-### models.yaml
-```yaml
-models:
-  llama3.2:3b:
-    endpoint: http://localhost:11434
-    timeout: 300
-    context_window: 8192
-    max_tokens: 2048
-  
-  phi:mini:
-    endpoint: http://localhost:11434
-    timeout: 300
-    context_window: 2048
-    max_tokens: 1024
-  
-  mistral:7b:
-    endpoint: http://localhost:11434
-    timeout: 300
-    context_window: 32768
-    max_tokens: 4096
-
-benchmarking:
-  warmup_runs: 2
-  measurement_runs: 5
-  temperatures: [0.0, 0.7]
-  batch_sizes: [1]
-  timeout_sec: 300
-
-logging:
-  level: INFO
-  output_dir: data/outputs
-  format: json
-```
-
-## Output Structure
-
-Results are saved hierarchically:
-
-```
-data/outputs/
-└── 20240315_144532/  # Timestamp
-    ├── metadata.json
-    │   ├── models
-    │   ├── hardware
-    │   ├── start_time
-    │   └── git_hash
-    ├── llama3.2:3b/
-    │   ├── classification_temp0.json
-    │   ├── classification_temp0.7.json
-    │   ├── metrics_summary.csv
-    │   └── memory_profile.json
-    ├── phi:mini/
-    │   ├── classification_temp0.json
-    │   ├── classification_temp0.7.json
-    │   ├── metrics_summary.csv
-    │   └── memory_profile.json
-    ├── mistral:7b/
-    │   ├── classification_temp0.json
-    │   ├── classification_temp0.7.json
-    │   ├── metrics_summary.csv
-    │   └── memory_profile.json
-    ├── comparative_analysis.json
-    │   ├── fastest_model
-    │   ├── most_accurate
-    │   ├── best_quality_per_token
-    │   └── memory_efficient
-    └── summary_report.html
-```
-
-## Running Experiments
-
-### Full Benchmark Suite
+3. **Install dependencies**:
 ```bash
-python -m src.experiments.benchmark_suite --models all --tasks all --runs 5
+pip install -r ollama_bench/requirements.txt
 ```
 
-### Temperature Analysis Only
+4. **Verify Ollama is running**:
 ```bash
-python -m src.experiments.temperature_experiment --model llama3.2:3b --runs 10
+# In a new terminal, start Ollama
+ollama serve
+
+# In another terminal, pull required models
+ollama pull llama2
+ollama pull gemma2
+ollama pull gemma
 ```
 
-### Memory Profiling
+5. **Launch the application**:
+
+**Option A: Direct Python**
 ```bash
-python -m src.experiments.memory_profile --models all --sample_interval 0.1
+streamlit run ollama_bench/scripts/assistant_with_dashboard.py
 ```
 
-### Custom Experiment
-```python
-from src.experiments.runner import ExperimentRunner
-from src.experiments.protocols import ClassificationProtocol
-
-runner = ExperimentRunner()
-protocol = ClassificationProtocol(
-    model='mistral:7b',
-    temperature=0.0,
-    num_runs=5
-)
-results = runner.execute(protocol)
-```
-
-## Evaluation Methodology
-
-### Performance Metrics
-1. **Throughput**: Tokens per second
-2. **Latency**: TTFT + completion time
-3. **Efficiency**: Tokens/sec/GB memory
-4. **Stability**: Coefficient of variation
-
-### Quality Metrics
-1. **Schema compliance**: % valid outputs
-2. **Semantic consistency**: Cosine similarity across runs
-3. **Factual accuracy**: Ground truth comparison
-4. **Output diversity**: Entropy at temperature 0.7
-
-### Resource Metrics
-1. **Peak memory**: Maximum RAM during inference
-2. **GPU memory**: VRAM usage
-3. **CPU utilization**: System load average
-4. **Cache efficiency**: Model cache hits
-
-## Advanced Usage
-
-### Custom JSON Schemas
-```python
-from src.schemas.output_schemas import BaseOutput, Field
-
-class CustomAnalysis(BaseOutput):
-    topic: str = Field(..., description="Main topic")
-    entities: list[str] = Field(default_factory=list, description="Named entities")
-    sentiment: float = Field(..., ge=-1, le=1, description="Sentiment score")
-    confidence: float = Field(..., ge=0, le=1, description="Result confidence")
-```
-
-### Retry with Custom Strategy
-```python
-from src.inference.retry_handler import RetryConfig, ExponentialBackoff
-
-config = RetryConfig(
-    max_retries=3,
-    backoff=ExponentialBackoff(base=1.0, max=30.0),
-    validate_schema=True,
-    fallback_value={"status": "failed", "reason": "max_retries_exceeded"}
-)
-```
-
-### Real-time Monitoring
-```python
-from src.benchmarking.profiler import SystemProfiler
-
-profiler = SystemProfiler(sample_interval=0.1)
-with profiler.track():
-    result = model.generate(prompt)
-    
-print(f"Peak memory: {profiler.peak_memory_mb:.2f} MB")
-print(f"Avg CPU: {profiler.avg_cpu_percent:.1f}%")
-```
-
-## Troubleshooting
-
-### Ollama Connection Issues
+**Option B: Windows Batch Script**
 ```bash
-# Verify Ollama is running
-curl http://localhost:11434/api/generate
+run_assistant_dashboard.bat
+```
 
-# Check model availability
+**Option C: PowerShell Script**
+```powershell
+.\run_assistant_dashboard.ps1
+```
+
+The app will open at: **http://localhost:8501**
+
+## 💡 How to Use
+
+### Using the AI Assistant
+
+1. **Select a Model**: Use the dropdown to choose between available models
+   - Llama 3.2 (3B) recommended for best performance
+2. **Adjust Temperature**: Slider from 0 (deterministic) to 1 (creative)
+3. **Enter Your Query**: Type your question or prompt
+4. **View Response**: Real-time streaming response from the model
+
+### Viewing the Dashboard
+
+1. **Go to Dashboard Tab**: Click the "Dashboard & Stats" tab
+2. **Llama Highlights**: See key performance metrics in colored cards
+3. **Comparison Table**: View all models' stats side-by-side
+4. **Charts**: Analyze throughput, latency, memory, and temperature impact
+5. **Rankings**: Find which models rank best for different use cases
+
+### Running Benchmarks
+
+```bash
+# Run full experiment suite
+python run_full_experiment.py
+
+# Quick test with sample data
+python test_run.py
+
+# View statistics from benchmark data
+python example_integrated_stats.py
+
+# List available models in Ollama
+python list_models.py
+```
+
+## 🔧 Configuration
+
+### Temperature Settings
+- **0.0**: Deterministic output - best for classification and reasoning
+- **0.3-0.5**: Balanced - suitable for most tasks
+- **0.7**: Moderate creativity - good for brainstorming
+- **1.0**: Maximum randomness - creative writing
+
+### Available Models
+Ensure models are pulled in Ollama:
+```bash
+ollama pull llama2          # Llama 2 (7B)
+ollama pull llama3.2:3b    # Llama 3.2 (3B) - RECOMMENDED
+ollama pull gemma2         # Gemma 2
+ollama pull gemma          # Gemma 3
+ollama pull mistral        # Mistral (7B)
+```
+
+### Customizing the Dashboard
+
+Edit [ollama_bench/scripts/assistant_with_dashboard.py](ollama_bench/scripts/assistant_with_dashboard.py):
+- **Lines 1-60**: Import statements and cache configuration
+- **Lines 70-120**: Model and data loading functions
+- **Lines 130-180**: Streamlit page setup and sidebar
+- **Lines 200-300**: Tab 1 (Chat Assistant) logic
+- **Lines 300-500**: Tab 2 (Dashboard & Stats) logic
+
+## 📈 Understanding the Statistics
+
+### Key Metrics Explained
+
+| Metric | Definition | Usage |
+|--------|-----------|-------|
+| **Throughput (t/s)** | Tokens generated per second | Higher is better; indicates speed |
+| **Latency (sec)** | Time to generate response | Lower is better; indicates responsiveness |
+| **Memory (MB)** | Peak memory during inference | Lower is better; indicates efficiency |
+| **Std Dev** | Standard deviation across runs | Lower is better; indicates stability |
+
+### Benchmark Data Source
+- **30 benchmark samples** from `benchmark_dataset.json`
+- **3 models**: Llama 3.2 (3B), Gemma 3 (4B), Gemma 2 (9B)
+- **2 temperatures**: 0.0 (deterministic) and 0.7 (creative)
+- **Accurate aggregation**: Mean, std, min, max per model/temperature
+
+## 🐛 Troubleshooting
+
+### "Connection refused" when starting app
+```bash
+# Ensure Ollama is running in a separate terminal
+ollama serve
+```
+
+### Models not loading
+```bash
+# Check available models
 ollama list
 
-# Pull model manually
-ollama pull mistral:7b
+# Pull missing model
+ollama pull llama2
 ```
 
-### Memory Issues
-```python
-# Enable model offloading
-config.models.llama3_2_3b.gpu_layers = 10  # Reduce from 40
+### High latency or timeouts
+- Check system RAM (needs 8GB+ for most models)
+- Verify Ollama has GPU access if available
+- Monitor: `ollama serve` output in separate terminal
+- Try temperature=0.0 (faster, more deterministic)
 
-# Or use CPU-only mode
-config.models.llama3_2_3b.use_cpu = True
+### Statistics showing as "N/A"
+- Ensure `benchmark_dataset.json` is in project root
+- Verify CSV files in `results/` folder are not corrupted
+- Re-run: `python run_full_experiment.py` to regenerate data
+
+### Memory usage too high
+- Use smaller models: Llama 3.2 (3B) over Gemma 2 (9B)
+- Reduce context window in model configuration
+- Monitor with: `python example_integrated_stats.py`
+
+## 📚 Documentation
+
+For detailed information, see:
+
+- **[START_HERE.md](START_HERE.md)** - 2-minute project overview
+- **[QUICK_START.md](QUICK_START.md)** - Detailed setup guide
+- **[ASSISTANT_DASHBOARD_GUIDE.md](ASSISTANT_DASHBOARD_GUIDE.md)** - Complete feature manual (20 pages)
+- **[UI_REFERENCE_GUIDE.md](UI_REFERENCE_GUIDE.md)** - Visual UI reference
+- **[DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md)** - Navigation hub
+
+## 🛠️ Development
+
+### Project Stack
+- **Framework**: Streamlit 1.32+
+- **Data**: Pandas 2.0+, NumPy
+- **Visualization**: Matplotlib 3.8+, Seaborn 0.13+
+- **Validation**: Pydantic 2.6+
+- **HTTP**: httpx 0.27+
+- **Monitoring**: psutil 5.9+
+- **Inference**: Ollama API (HTTP)
+
+### Adding New Models
+1. Ensure model is available in Ollama: `ollama pull model_name`
+2. Update benchmark dataset if new comparison needed
+3. Stats calculator automatically detects new models
+
+### Extending the Dashboard
+- Modify [ollama_bench/scripts/assistant_with_dashboard.py](ollama_bench/scripts/assistant_with_dashboard.py)
+- Use [ollama_bench/benchmarking/accurate_stats.py](ollama_bench/benchmarking/accurate_stats.py) for statistics
+
+### Running Tests
+```bash
+# Quick functionality test
+python test_run.py
+
+# Verify statistics accuracy
+python example_integrated_stats.py
 ```
 
-### Slow Inference
-- Check GPU availability: `nvidia-smi`
-- Monitor: `ollama serve` logs
-- Profile: Use `memory_profile.py` to identify bottlenecks
+## 🚀 Deployment
 
-## Contributing
+### Docker (Optional)
+```bash
+docker build -t infer-edge .
+docker run -p 8501:8501 -p 11434:11434 infer-edge
+```
 
-1. Add new benchmark protocols in `src/experiments/protocols.py`
-2. Create custom validation schemas in `src/schemas/`
-3. Extend analysis in `src/analysis/`
-4. Update tests in `tests/`
+### Cloud Deployment
+For Azure, AWS, or GCP deployment, see [DEPLOYMENT.md](DEPLOYMENT.md) (if available).
 
-## References
+## 📊 Performance Benchmarks
 
-- Ollama Documentation: https://github.com/ollama/ollama
-- Pydantic: https://docs.pydantic.dev
-- JSON Schema: https://json-schema.org
-- Benchmarking Best Practices: https://www.acm.org/binaries/content/assets/publications/tompkins_10.pdf
+### Relative Performance (vs Llama 3.2)
+- **Gemma 3 (4B)**: 91% throughput, 1.2x latency
+- **Gemma 2 (9B)**: 45% throughput, 2.8x latency, higher accuracy
 
-## License
+### Edge Deployment Suitability
+| Model | Speed | Quality | Memory | Recommendation |
+|-------|-------|---------|--------|-----------------|
+| **Llama 3.2** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | **🚀 BEST** |
+| Gemma 3 | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | Good |
+| Gemma 2 | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ | Quality-focused |
 
-MIT
+## 📞 Support & Contributing
+
+- **Issues**: Report bugs on GitHub
+- **Discussions**: Ask questions in GitHub Discussions
+- **Pull Requests**: Contributions welcome!
+
+## 📄 License
+
+MIT License - See LICENSE file for details
+
+## 👤 Author
+
+**Satwik Shahi**
+- GitHub: [@Satwikshahi4236](https://github.com/Satwikshahi4236)
+- Email: satwikshahi4236@gmail.com
+- Repository: [Infer_Edge](https://github.com/Satwikshahi4236/Infer_Edge)
+
+---
+
+## 🎓 Version Info
+
+- **Project**: Infer Edge v1.0
+- **Status**: Production Ready ✅
+- **Last Updated**: 2024
+- **Python**: 3.8+
+- **Ollama**: Tested with latest version
+
+**Made with ❤️ for efficient edge AI inference**
